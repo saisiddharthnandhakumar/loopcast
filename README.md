@@ -6,7 +6,7 @@ Turns one piece of B2B content into channel-native posts, gets each one approved
 - `PLAN.md`: screen map, flow, data model and design direction
 - `loopcast/`: the app (Next.js + Neon Postgres + Drizzle)
 
-**Status:** Steps 1–4 done (brief, channel strategy, adapt and approve, schedule). Tracking and polish are next.
+**Status:** Steps 1–5 done (brief, channel strategy, adapt and approve, schedule, track and recommend). Polish is next.
 **Honesty labels:** generation is a mock provider behind one `generate()` function. Publishing will be simulated, and demo metrics labelled "Sample data".
 
 **Live demo:** https://loopcast-alpha.vercel.app (Vercel, production; same Neon database)

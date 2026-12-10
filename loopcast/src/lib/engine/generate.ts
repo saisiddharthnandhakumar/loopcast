@@ -1,5 +1,6 @@
 import "server-only";
 import * as mock from "./mock";
+import { recommend } from "./recommend";
 import { schedule } from "./scheduler";
 import { checkPost, writePost } from "./writer";
 import { buildSystemPrompt } from "./prompt";
@@ -35,6 +36,8 @@ export async function generate<T extends Task>(task: T): Promise<TaskResult<T> |
     }
     case "schedule":
       return { calendar: schedule(task.items, task.campaign.useCase, task.anchor, task.taken) } as TaskResult<T>;
+    case "recommend":
+      return recommend(task.input) as TaskResult<T>;
     default:
       return { error: "not_implemented", ask: "This task arrives in a later step." };
   }

@@ -3,7 +3,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { PostReview, type ReviewPost } from "@/components/post-review";
 import { WritePosts } from "@/components/write-posts";
-import { CHANNELS, ICPS, type ChannelKey, type IcpId } from "@/lib/brand/knowledge";
+import { CHANNELS, FORMAT_LABEL, ICPS, type ChannelKey, type IcpId } from "@/lib/brand/knowledge";
 import { getActiveCampaign, getPosts, type PostRow } from "@/lib/campaign";
 import type { PostStatus } from "@/lib/db/schema";
 import type { HookKey, PostChecks } from "@/lib/engine/writer";
@@ -21,15 +21,6 @@ const DOT: Record<PostStatus, string> = {
   rejected: "neg",
 };
 
-const FORMAT: Record<string, string> = {
-  text_post: "Text post",
-  document: "Document carousel",
-  short: "Vertical video, under 60s",
-  newsletter: "Email",
-  reel: "Reel, 9:16",
-  long_video: "Long-form video",
-  community_post: "Community post",
-};
 
 function toReview(r: PostRow): ReviewPost {
   const icp = ICPS[r.post.icpId as IcpId];
@@ -38,7 +29,7 @@ function toReview(r: PostRow): ReviewPost {
     channel: r.item.channelKey as ChannelKey,
     channelLabel: CHANNELS[r.item.channelKey as ChannelKey].label,
     audience: `${icp.short} · ${r.post.icpId}`,
-    format: FORMAT[r.post.format] ?? r.post.format,
+    format: FORMAT_LABEL[r.post.format] ?? r.post.format,
     hooks: r.post.hooks,
     chosenHook: r.post.chosenHook as HookKey,
     body: r.post.body,

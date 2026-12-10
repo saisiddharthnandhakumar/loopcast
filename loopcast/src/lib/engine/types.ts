@@ -70,7 +70,8 @@ export type Task =
       /** Day 1 as a YYYY-MM-DD date in IST. */
       anchor: string;
       taken: { day: number; channel: string; at: Date }[];
-    };
+    }
+  | { kind: "recommend"; input: import("./recommend").RecommendInput };
 
 export type TaskResult<T extends Task> = T extends { kind: "understand" }
   ? UnderstandResult
@@ -80,7 +81,9 @@ export type TaskResult<T extends Task> = T extends { kind: "understand" }
       ? PostResult
       : T extends { kind: "schedule" }
         ? { calendar: import("./scheduler").CalendarSlot[] }
-        : never;
+        : T extends { kind: "recommend" }
+          ? import("./recommend").RecommendResult
+          : never;
 
 export interface PostResult {
   draft: import("./writer").PostDraft;

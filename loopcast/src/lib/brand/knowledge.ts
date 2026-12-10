@@ -362,3 +362,14 @@ export const SOURCED_BENCHMARKS = [
   "Founders who post consistently see 33% more leads. (LinkedIn Founder-Led Playbook via SEJ)",
   "Employees drive about 30% of a company's LinkedIn engagement. (Cognism)",
 ];
+
+/** Human labels for plan_item.format codes. */
+export const FORMAT_LABEL: Record<string, string> = {
+  text_post: "Text post",
+  document: "Document carousel",
+  short: "Vertical video, under 60s",
+  newsletter: "Email",
+  reel: "Reel, 9:16",
+  long_video: "Long-form video",
+  community_post: "Community post",
+};
