@@ -1,5 +1,6 @@
 import "server-only";
 import * as mock from "./mock";
+import { schedule } from "./scheduler";
 import { checkPost, writePost } from "./writer";
 import { buildSystemPrompt } from "./prompt";
 import type { EngineError, Task, TaskResult } from "./types";
@@ -14,7 +15,7 @@ export async function generate<T extends Task>(task: T): Promise<TaskResult<T> |
 
   if (provider !== "mock") {
     // Built now so the prompt is ready and testable; only the network call is missing.
-    buildSystemPrompt(task.source, task.campaign);
+    if ("source" in task) buildSystemPrompt(task.source, task.campaign);
     return {
       error: "provider_not_configured",
       ask: `LLM_PROVIDER="${provider}" has no client yet. Set LLM_PROVIDER=mock or add the provider in lib/engine/generate.ts.`,
@@ -32,6 +33,8 @@ export async function generate<T extends Task>(task: T): Promise<TaskResult<T> |
       const checks = checkPost(task.item.channel, draft, task.source.body);
       return { draft, checks } as TaskResult<T>;
     }
+    case "schedule":
+      return { calendar: schedule(task.items, task.campaign.useCase, task.anchor, task.taken) } as TaskResult<T>;
     default:
       return { error: "not_implemented", ask: "This task arrives in a later step." };
   }

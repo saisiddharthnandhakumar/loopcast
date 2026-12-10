@@ -111,6 +111,7 @@ export async function savePost(id: string, edit: PostEdit): Promise<ActionResult
       hashtags: edit.hashtags.map((h) => h.replace(/^#/, "").trim()).filter(Boolean),
     };
     if (!clean.body || !clean.hooks[clean.chosenHook]) return { ok: false, error: "The post needs a hook and a body." };
+    await db.delete(schema.scheduleSlot).where(eq(schema.scheduleSlot.postId, id));
     const checks = checkPost(row.item.channelKey as ChannelKey, { ...clean, chosen_hook: clean.chosenHook, script_or_slides: clean.scriptOrSlides }, row.content.body);
     await db
       .update(schema.post)
@@ -145,6 +146,7 @@ export async function regeneratePost(id: string): Promise<ActionResult> {
     });
     if (isEngineError(res)) return { ok: false, error: res.ask };
     const d = res.draft;
+    await db.delete(schema.scheduleSlot).where(eq(schema.scheduleSlot.postId, id));
     await db
       .update(schema.post)
       .set({

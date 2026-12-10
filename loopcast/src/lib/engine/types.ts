@@ -62,6 +62,14 @@ export type Task =
       /** 0 for the first draft; regenerate passes the next version number for a different take. */
       variant: number;
       postCount: number;
+    }
+  | {
+      kind: "schedule";
+      campaign: Campaign;
+      items: import("./scheduler").ScheduleItem[];
+      /** Day 1 as a YYYY-MM-DD date in IST. */
+      anchor: string;
+      taken: { day: number; channel: string; at: Date }[];
     };
 
 export type TaskResult<T extends Task> = T extends { kind: "understand" }
@@ -70,7 +78,9 @@ export type TaskResult<T extends Task> = T extends { kind: "understand" }
     ? PlanResult
     : T extends { kind: "post" }
       ? PostResult
-      : never;
+      : T extends { kind: "schedule" }
+        ? { calendar: import("./scheduler").CalendarSlot[] }
+        : never;
 
 export interface PostResult {
   draft: import("./writer").PostDraft;
