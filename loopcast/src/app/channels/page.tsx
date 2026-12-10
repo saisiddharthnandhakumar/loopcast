@@ -34,9 +34,14 @@ function Plan({ campaign }: { campaign: ActiveCampaign }) {
             for {primary.short.toLowerCase()} is generated first.
           </p>
         </div>
-        <Link href="/brief" className="btn">
-          Edit brief
-        </Link>
+        <div className="flex gap-2">
+          <Link href="/brief" className="btn">
+            Edit brief
+          </Link>
+          <Link href="/assets" className="btn primary">
+            Write and review posts
+          </Link>
+        </div>
       </div>
 
       <section className="panel" aria-labelledby="understand-h" style={{ marginBottom: "var(--gap)" }}>

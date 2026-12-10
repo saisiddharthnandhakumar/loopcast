@@ -1,5 +1,6 @@
 import "server-only";
 import * as mock from "./mock";
+import { checkPost, writePost } from "./writer";
 import { buildSystemPrompt } from "./prompt";
 import type { EngineError, Task, TaskResult } from "./types";
 
@@ -25,6 +26,12 @@ export async function generate<T extends Task>(task: T): Promise<TaskResult<T> |
       return mock.understand(task.source, task.campaign) as TaskResult<T> | EngineError;
     case "plan":
       return mock.plan(task.campaign) as TaskResult<T>;
+    case "post": {
+      const draft = writePost(task);
+      // engine-prompt.md step 6: the self-check runs on every draft, mock or LLM
+      const checks = checkPost(task.item.channel, draft, task.source.body);
+      return { draft, checks } as TaskResult<T>;
+    }
     default:
       return { error: "not_implemented", ask: "This task arrives in a later step." };
   }

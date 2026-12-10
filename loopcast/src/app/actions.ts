@@ -1,6 +1,6 @@
 "use server";
 
-import { eq } from "drizzle-orm";
+import { and, eq, ne } from "drizzle-orm";
 import { refresh, revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { ICPS, type IcpId } from "@/lib/brand/knowledge";
@@ -109,5 +109,11 @@ export async function setPlanItemSelected(id: string, selected: boolean) {
   const [item] = await db.select().from(schema.planItem).where(eq(schema.planItem.id, id));
   if (!item || item.coreTrio) return; // the core trio is always generated (engine-prompt.md rule 7)
   await db.update(schema.planItem).set({ selected }).where(eq(schema.planItem.id, id));
+  // dropping a channel drops its draft; published posts stay as a record
+  if (!selected)
+    await db
+      .delete(schema.post)
+      .where(and(eq(schema.post.planItemId, id), ne(schema.post.status, "simulated_published")));
+  revalidatePath("/", "layout");
   refresh();
 }

@@ -98,3 +98,103 @@ textarea.input { height: auto; padding: 10px 12px; line-height: 22px; resize: ve
   .skip-row > :first-child { width: auto; }
 }
 .input { width: 100%; min-width: 0; max-width: 100%; }
+
+/* ---------- Step 3: assets review ---------- */
+.nav-count { margin-left: auto; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--raised); color: var(--text); font-size: var(--fs-small); display: inline-grid; place-items: center; }
+.notice-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.write-first { max-width: 760px; }
+.write-first h2 { font-size: var(--fs-section); font-weight: 600; }
+
+.review { display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: var(--gap); align-items: start; }
+.queue { padding: 12px; position: sticky; top: 16px; }
+.queue-group + .queue-group { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rule); }
+.queue-label { display: flex; justify-content: space-between; padding: 0 8px 6px; color: var(--muted); font-size: var(--fs-small); }
+.queue ul { display: grid; gap: 2px; list-style: none; margin: 0; padding: 0; }
+.queue-item { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 6px; transition: background-color var(--t-hover) ease; }
+.queue-item:hover { background: var(--raised); }
+.queue-item[aria-current="page"] { background: var(--active); }
+.dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--faint); }
+.dot.warn { background: var(--pill-warning-ink); }
+.dot.pos { background: var(--pill-positive-ink); }
+.dot.neg { background: var(--pill-negative-ink); }
+
+.review-detail { min-width: 0; }
+.review-bar { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.review-title { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: var(--fs-section); font-weight: 600; }
+.review-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap); align-items: start; }
+.review-edit { display: grid; gap: 20px; }
+.review-edit h3, .review-side h3 { font-size: 14px; font-weight: 600; }
+.review-edit fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.review-side { display: grid; gap: var(--gap); min-width: 0; }
+.review-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.review-save { display: flex; gap: 8px; }
+.textarea { height: auto; padding: 10px 12px; line-height: 20px; resize: vertical; font: inherit; }
+.hooks { display: grid; gap: 8px; }
+.hook-option { display: grid; gap: 6px; padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-control); }
+.hook-option[data-on] { border-color: var(--text); }
+.hook-pick { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: var(--fs-small); cursor: pointer; }
+.hook-option[data-on] .hook-pick { color: var(--text); }
+.checks { display: grid; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.checks li { display: flex; gap: 10px; align-items: flex-start; }
+.check-mark { width: 18px; height: 18px; flex: none; display: grid; place-items: center; border-radius: 50%; font-size: 11px; font-weight: 600; background: var(--pill-positive-bg); color: var(--pill-positive-ink); }
+.checks li[data-state="warn"] .check-mark { background: var(--pill-warning-bg); color: var(--pill-warning-ink); }
+.checks li[data-state="fail"] .check-mark { background: var(--pill-negative-bg); color: var(--pill-negative-ink); }
+.checks .sub-line { display: block; }
+.decide { display: grid; gap: 12px; }
+.decide > header { margin-bottom: 0; }
+.decide-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* platform previews: interface fragments, neutral, no brand colours */
+.pv { margin: 0; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); overflow: hidden; }
+.pv-head { display: flex; justify-content: space-between; gap: 8px; padding: 8px 14px; border-bottom: 1px solid var(--border); background: var(--raised); color: var(--muted); font-size: var(--fs-small); }
+.pv-body { padding: 14px; display: grid; gap: 12px; }
+.pv-author { display: flex; gap: 10px; align-items: center; }
+.pv-avatar { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--primary); color: var(--surface); font-weight: 600; }
+.pv-meta { color: var(--muted); font-size: var(--fs-small); }
+.pv-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.pv-more { border: 0; padding: 0; background: none; color: var(--muted); font: inherit; font-weight: 500; cursor: pointer; }
+.pv-tags { margin-top: 8px; font-weight: 500; }
+.pv-actions { display: flex; justify-content: space-around; padding-top: 8px; border-top: 1px solid var(--rule); color: var(--muted); font-size: var(--fs-small); font-weight: 500; }
+.pv-link { display: grid; gap: 2px; padding: 10px 12px; border-radius: var(--radius-control); background: var(--raised); font-size: var(--fs-small); color: var(--muted); }
+.pv-link-label { color: var(--text); font-weight: 500; }
+.pv-url { overflow-wrap: anywhere; color: var(--text); }
+.pv-slides { display: grid; grid-auto-flow: column; grid-auto-columns: 168px; gap: 8px; overflow-x: auto; list-style: none; margin: 0; padding: 0 0 6px; scroll-snap-type: x mandatory; }
+.pv-slide { aspect-ratio: 4 / 5; scroll-snap-align: start; display: flex; flex-direction: column; gap: 8px; padding: 12px; border: 1px solid var(--border); border-radius: 6px; font-size: 13px; line-height: 18px; overflow: hidden; }
+.pv-slide[data-first] { background: var(--primary); color: var(--surface); font-weight: 600; font-size: 15px; line-height: 20px; border-color: var(--primary); }
+.pv-slide-n { font-size: 11px; opacity: 0.6; }
+.pv-mailhead { display: grid; grid-template-columns: 64px 1fr; gap: 4px 8px; padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
+.pv-mailhead dt { color: var(--muted); font-size: var(--fs-small); }
+.pv-mail { display: grid; gap: 10px; }
+.pv-button { display: inline-block; padding: 8px 16px; border-radius: 6px; background: var(--primary); color: var(--surface); font-weight: 500; }
+.pv-video { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 14px; align-items: start; }
+.pv-phone { aspect-ratio: 9 / 16; border-radius: 14px; background: var(--primary); color: var(--surface); display: flex; flex-direction: column; justify-content: center; padding: 14px 12px; position: relative; }
+.pv-onscreen { font-weight: 600; font-size: 15px; line-height: 20px; text-align: center; }
+.pv-caption { position: absolute; left: 10px; right: 10px; bottom: 10px; font-size: 10px; line-height: 13px; opacity: 0.7; }
+.pv-video-caption { font-size: 13px; line-height: 18px; }
+.pv-beats td, .pv-beats th { font-size: 12px; line-height: 16px; vertical-align: top; padding: 6px 8px; height: auto; }
+.pv-thumb { aspect-ratio: 16 / 9; border-radius: 8px; background: var(--primary); color: var(--surface); display: grid; place-items: center; padding: 16px; font-size: 24px; line-height: 28px; font-weight: 600; text-align: center; }
+.pv-desc { font-size: 13px; line-height: 18px; color: var(--muted); }
+
+@media (max-width: 1280px) {
+  .review-cols { grid-template-columns: 1fr; }
+  .review-side { order: -1; }
+}
+@media (max-width: 960px) {
+  .review { grid-template-columns: 1fr; }
+  .queue { position: static; }
+  .queue ul { grid-auto-flow: column; grid-auto-columns: minmax(180px, 1fr); overflow-x: auto; }
+}
+@media (max-width: 640px) {
+  .review-pair { grid-template-columns: 1fr; }
+  .pv-video { grid-template-columns: 1fr; }
+  .pv-phone { width: 170px; }
+}
+.check-mark svg { width: 10px; height: 10px; }
+.decide { display: flex; align-items: center; justify-content: space-between; gap: 12px 16px; flex-wrap: wrap; padding: 12px 16px; margin-bottom: 16px; border: 1px solid var(--border); border-radius: var(--radius-card); }
+.decide > p, .decide-hint { flex: 1 1 260px; margin: 0; }
+.decide > form { flex: 1 1 100%; }
+/* status dots need a mid tone; the pill inks are near-black text colours */
+:root { --dot-warn: #d0861b; --dot-pos: #2f9e5c; --dot-neg: #c4453f; }
+.dot.warn { background: var(--dot-warn); }
+.dot.pos { background: var(--dot-pos); }
+.dot.neg { background: var(--dot-neg); }

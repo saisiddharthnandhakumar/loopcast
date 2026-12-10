@@ -52,10 +52,27 @@ export interface EngineError {
 /** Every generation task goes through generate(); Step 3+ adds posts, calendar, evergreen, recommend. */
 export type Task =
   | { kind: "understand"; source: SourceAsset; campaign: Campaign }
-  | { kind: "plan"; source: SourceAsset; campaign: Campaign; understanding: UnderstandResult["understanding"] };
+  | { kind: "plan"; source: SourceAsset; campaign: Campaign; understanding: UnderstandResult["understanding"] }
+  | {
+      kind: "post";
+      source: SourceAsset;
+      campaign: Campaign;
+      understanding: UnderstandResult["understanding"];
+      item: { lane: Lane; icpId: IcpId; channel: ChannelKey };
+      /** 0 for the first draft; regenerate passes the next version number for a different take. */
+      variant: number;
+      postCount: number;
+    };
 
 export type TaskResult<T extends Task> = T extends { kind: "understand" }
   ? UnderstandResult
   : T extends { kind: "plan" }
     ? PlanResult
-    : never;
+    : T extends { kind: "post" }
+      ? PostResult
+      : never;
+
+export interface PostResult {
+  draft: import("./writer").PostDraft;
+  checks: import("./writer").PostChecks;
+}

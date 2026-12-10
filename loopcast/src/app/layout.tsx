@@ -4,7 +4,9 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { Shell } from "@/components/shell";
 import { OBJECTIVES } from "@/lib/brand/knowledge";
+import { and, eq } from "drizzle-orm";
 import { getActiveCampaign } from "@/lib/campaign";
+import { db, schema } from "@/lib/db";
 import "./globals.css";
 
 const plexSans = IBM_Plex_Sans({
@@ -50,11 +52,34 @@ async function Scope() {
   );
 }
 
+/** Posts waiting for a human decision, shown on the Assets nav item. */
+async function ReviewCount() {
+  await connection();
+  const campaign = await getActiveCampaign().catch(() => null);
+  if (!campaign) return null;
+  const rows = await db
+    .select({ id: schema.post.id })
+    .from(schema.post)
+    .where(and(eq(schema.post.contentId, campaign.content.id), eq(schema.post.status, "pending_approval")))
+    .catch(() => []);
+  if (!rows.length) return null;
+  return (
+    <span className="nav-count num" aria-label={`${rows.length} to review`}>
+      {rows.length}
+    </span>
+  );
+}
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${plexSans.variable} ${plexMono.variable}`}>
       <body>
         <Shell
+          counts={
+            <Suspense fallback={null}>
+              <ReviewCount />
+            </Suspense>
+          }
           scope={
             <Suspense fallback={<div className="scope"><span className="skeleton" style={{ width: 220, height: 16 }} /></div>}>
               <Scope />

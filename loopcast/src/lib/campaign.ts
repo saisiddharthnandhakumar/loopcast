@@ -67,3 +67,17 @@ export function utmContents(items: { id: string; platform: string; lane: string;
   }
   return out;
 }
+
+/** Posts for the active campaign, in plan order (core trio first). */
+export async function getPosts(contentId: string) {
+  const rows = await db
+    .select({ post: schema.post, item: schema.planItem, link: schema.link })
+    .from(schema.post)
+    .innerJoin(schema.planItem, eq(schema.post.planItemId, schema.planItem.id))
+    .leftJoin(schema.link, eq(schema.link.postId, schema.post.id))
+    .where(eq(schema.post.contentId, contentId))
+    .orderBy(asc(schema.planItem.position));
+  return rows;
+}
+
+export type PostRow = Awaited<ReturnType<typeof getPosts>>[number];
