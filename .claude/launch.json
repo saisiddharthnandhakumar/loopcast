@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "loopcast", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "loopcast", "run", "dev"], "port": 3000 }
+  ]
+}
