@@ -1,5 +1,6 @@
 "use client";
 
+import { safe } from "@/lib/safe-action";
 import Link from "next/link";
 import { useOptimistic, useRef, useState, useTransition } from "react";
 import { movePost, movePostToDay, publishSimulated, resetToSuggested, scheduleSuggested, unschedulePost } from "@/app/calendar-actions";
@@ -45,7 +46,7 @@ function useRun() {
   const run = (fn: () => Promise<ActionResult>) =>
     start(async () => {
       setError(null);
-      const r = await fn();
+      const r = await safe(fn);
       if (!r.ok) setError(r.error ?? "Something went wrong.");
     });
   return { pending, error, run };

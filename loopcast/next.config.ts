@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   devIndicators: { position: "bottom-right" },
   partialPrefetching: true,
+  // engine/prompt.ts reads the brand files at runtime
+  outputFileTracingIncludes: { "/*": ["./brand/**/*"] },
   turbopack: {
     rules: {
       "*.css": {

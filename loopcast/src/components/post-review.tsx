@@ -1,5 +1,6 @@
 "use client";
 
+import { safe } from "@/lib/safe-action";
 import Link from "next/link";
 import { useState, useTransition } from "react";
 import { approvePost, regeneratePost, rejectPost, reopenPost, savePost, type ActionResult } from "@/app/post-actions";
@@ -104,7 +105,7 @@ export function PostReview({ post }: { post: ReviewPost }) {
   const run = (fn: () => Promise<ActionResult>) =>
     start(async () => {
       setError(null);
-      const r = await fn();
+      const r = await safe(fn);
       if (!r.ok) setError(r.error ?? "Something went wrong.");
     });
 

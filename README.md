@@ -9,6 +9,8 @@ Turns one piece of B2B content into channel-native posts, gets each one approved
 **Status:** Steps 1–4 done (brief, channel strategy, adapt and approve, schedule). Tracking and polish are next.
 **Honesty labels:** generation is a mock provider behind one `generate()` function. Publishing will be simulated, and demo metrics labelled "Sample data".
 
+**Live demo:** https://loopcast-alpha.vercel.app (Vercel, production; same Neon database)
+
 ## Run it
 
 ```bash

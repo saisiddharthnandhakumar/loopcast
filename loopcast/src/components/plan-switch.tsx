@@ -19,7 +19,11 @@ export function PlanSwitch({ id, selected, locked, label }: { id: string; select
         const next = e.target.checked;
         start(async () => {
           setOn(next);
-          await setPlanItemSelected(id, next);
+          try {
+            await setPlanItemSelected(id, next);
+          } catch {
+            /* the optimistic value reverts on its own when the transition ends */
+          }
         });
       }}
     />

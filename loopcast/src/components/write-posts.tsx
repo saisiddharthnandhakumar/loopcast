@@ -1,5 +1,6 @@
 "use client";
 
+import { safe } from "@/lib/safe-action";
 import { useState, useTransition } from "react";
 import { writePosts } from "@/app/post-actions";
 
@@ -16,7 +17,7 @@ export function WritePosts({ label, primary = true }: { label: string; primary?:
         onClick={() =>
           start(async () => {
             setError(null);
-            const r = await writePosts();
+            const r = await safe(writePosts);
             if (!r.ok) setError(r.error ?? "Couldn't write the posts.");
           })
         }
