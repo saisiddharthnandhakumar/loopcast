@@ -24,6 +24,7 @@ async function Source({ params, searchParams }: PageProps<"/a/[slug]">) {
       <header className="public-head">
         <span className="public-mark">Loopcast</span>
         {content.isSample ? <span className="pill sample">Sample article</span> : null}
+        <a href="#pilot" className="btn btn-sm public-jump">Join the pilot</a>
       </header>
       <main className="public-main">
         <article className="public-article">
@@ -32,7 +33,7 @@ async function Source({ params, searchParams }: PageProps<"/a/[slug]">) {
             <p key={i}>{p}</p>
           ))}
         </article>
-        <aside className="panel public-form" aria-labelledby="pilot-h">
+        <aside id="pilot" className="panel public-form" aria-labelledby="pilot-h">
           <h2 id="pilot-h">Join the pilot</h2>
           <p className="sub-line" style={{ marginBottom: 16 }}>
             Ten teams, one asset each, every post tracked to a lead source. Demo build: your details go to the demo database only.

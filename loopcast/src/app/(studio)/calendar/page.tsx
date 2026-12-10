@@ -57,7 +57,7 @@ async function Loaded() {
     return (
       <>
         <Header sub="No campaign yet." action={<Link href="/brief" className="btn primary">Start a brief</Link>} />
-        <p className="empty">The calendar fills once posts are written and approved.</p>
+        <p className="empty">The calendar fills once posts are written and approved. To see the whole loop first, use Load demo in the sidebar.</p>
       </>
     );
   if (!rows.length)

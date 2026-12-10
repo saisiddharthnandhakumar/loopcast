@@ -68,7 +68,7 @@ export function BriefForm({ defaults, hasCampaign }: { defaults: BriefDefaults; 
           <p className="sub">
             {hasCampaign
               ? "Planning again replaces the current campaign and its channel plan."
-              : "One source asset per campaign. Every proof point is quoted from it."}
+              : "One source asset per campaign. Every proof point is quoted from it. To see a finished campaign first, use Load demo in the sidebar."}
           </p>
         </div>
         <button

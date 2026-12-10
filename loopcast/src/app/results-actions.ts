@@ -22,6 +22,12 @@ function done(): ActionResult {
 
 /** Add one more simulated campaign day of clicks, engagement and leads, all stored as Sample data. */
 export async function simulateNextDay(): Promise<ActionResult> {
+  const r = await addSampleDays(1);
+  return r.ok ? done() : r;
+}
+
+/** Simulate `count` campaign days in one pass: one read, one write per table. Used by Simulate day and Load demo. */
+export async function addSampleDays(count: number): Promise<ActionResult> {
   try {
     const campaign = await getActiveCampaign();
     if (!campaign) return { ok: false, error: "No active campaign." };
@@ -44,21 +50,20 @@ export async function simulateNextDay(): Promise<ActionResult> {
       db.$count(schema.lead, and(eq(schema.lead.contentId, c.id), eq(schema.lead.origin, "sample"))),
     ]);
     const last = [lc?.m, ll?.m].filter(Boolean).map((d) => d!.getTime()).sort((a, b) => b - a)[0];
-    const day = last ? Math.floor((last - anchorStart) / 86400000) + 2 : 1;
-    if (day > 10) return { ok: false, error: "The simulation stops after day 10. Clear the sample data to start again." };
+    const first = last ? Math.floor((last - anchorStart) / 86400000) + 2 : 1;
+    if (first > 10) return { ok: false, error: "The simulation stops after day 10. Clear the sample data to start again." };
 
-    const sim = simulateDay(
-      posts.map((p) => ({ postId: p.post.id, code: p.link.code, channel: p.item.channelKey as ChannelKey, utmSource: p.link.utmSource, slotDay: p.slot.day, slotAt: p.slot.at })),
-      day,
-      anchor,
-    );
+    const input = posts.map((p) => ({ postId: p.post.id, code: p.link.code, channel: p.item.channelKey as ChannelKey, utmSource: p.link.utmSource, slotDay: p.slot.day, slotAt: p.slot.at }));
+    const days = Array.from({ length: Math.min(count, 11 - first) }, (_, i) => simulateDay(input, first + i, anchor));
+    const clicks = days.flatMap((d) => d.clicks);
+    const eng = days.flatMap((d) => d.engagement).filter((e) => e.likes + e.comments + e.saves + e.shares > 0);
+    const leads = days.flatMap((d) => d.leads);
     const writes: Promise<unknown>[] = [];
-    if (sim.clicks.length) writes.push(db.insert(schema.click).values(sim.clicks.map((x) => ({ code: x.code, ts: x.ts, origin: "sample" as const, referrer: null, ua: "sample" }))));
-    const eng = sim.engagement.filter((e) => e.likes + e.comments + e.saves + e.shares > 0);
+    if (clicks.length) writes.push(db.insert(schema.click).values(clicks.map((x) => ({ code: x.code, ts: x.ts, origin: "sample" as const, referrer: null, ua: "sample" }))));
     if (eng.length) writes.push(db.insert(schema.engagement).values(eng.map((e) => ({ postId: e.postId, likes: e.likes, comments: e.comments, saves: e.saves, shares: e.shares, origin: "sample" as const, enteredAt: e.ts }))));
-    if (sim.leads.length)
+    if (leads.length)
       writes.push(db.insert(schema.lead).values(
-        sim.leads.map((l, i) => ({
+        leads.map((l, i) => ({
           contentId: c.id,
           code: l.code,
           ts: l.ts,
@@ -77,7 +82,7 @@ export async function simulateNextDay(): Promise<ActionResult> {
     console.error(e);
     return { ok: false, error: "Couldn't simulate events. Try again." };
   }
-  return done();
+  return { ok: true };
 }
 
 /** Remove every Sample-data event for the active campaign. Real clicks, leads and manual entries stay. */

@@ -4,11 +4,9 @@ import { and, eq, ne } from "drizzle-orm";
 import { refresh, revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { ICPS, type IcpId } from "@/lib/brand/knowledge";
-import { slugify } from "@/lib/campaign";
+import { planCampaign } from "@/lib/plan-campaign";
 import { db, schema } from "@/lib/db";
 import type { Lane, Objective } from "@/lib/db/schema";
-import { generate, isEngineError } from "@/lib/engine/generate";
-import type { Campaign } from "@/lib/engine/types";
 
 export interface BriefState {
   error?: string;
@@ -36,71 +34,8 @@ export async function createCampaign(_prev: BriefState, form: FormData): Promise
   if (!KINDS.includes(kind) || !OBJECTIVES.includes(objective) || !(primaryIcp in ICPS))
     return { error: "Pick a content type, an objective and an audience.", values };
 
-  const slug = slugify(title);
-  const campaign: Campaign = {
-    objective,
-    useCase,
-    lanes,
-    primaryIcp,
-    landingUrl: `/a/${slug}`,
-    campaignSlug: slug,
-  };
-  const source = { title, body };
-
-  const understood = await generate({ kind: "understand", source, campaign });
-  if (isEngineError(understood)) return { error: understood.ask, values };
-
-  const planned = await generate({
-    kind: "plan",
-    source,
-    campaign,
-    understanding: understood.understanding,
-  });
-  if (isEngineError(planned)) return { error: planned.ask, values };
-
-  try {
-    // one active campaign: a new brief replaces the old one (cascade clears its plan, posts and events)
-    await db.delete(schema.content);
-    const [row] = await db
-      .insert(schema.content)
-      .values({
-        slug,
-        title,
-        kind,
-        body,
-        isSample,
-        objective,
-        useCase,
-        lanes,
-        primaryIcp,
-        understanding: understood.understanding,
-      })
-      .returning({ id: schema.content.id });
-    await db.insert(schema.planItem).values(
-      planned.plan.map((p, position) => ({
-        contentId: row.id,
-        position,
-        lane: p.lane,
-        icpId: p.icp_id,
-        platform: p.platform,
-        format: p.format,
-        channelKey: p.channel,
-        priority: p.priority,
-        coreTrio: p.core_trio,
-        goal: p.goal,
-        whyThisPlatform: p.why_this_platform,
-        reachRationale: p.reach_rationale,
-        selected: true,
-      })),
-    );
-    if (planned.skipped_platforms.length)
-      await db
-        .insert(schema.skipped)
-        .values(planned.skipped_platforms.map((s) => ({ contentId: row.id, ...s })));
-  } catch (e) {
-    console.error(e);
-    return { error: "Couldn't save the campaign to the database. Check the connection and try again.", values };
-  }
+  const res = await planCampaign({ title, body, kind, objective, useCase, lanes, primaryIcp, isSample });
+  if (res.error) return { error: res.error, values };
   revalidatePath("/", "layout");
   redirect("/channels");
 }

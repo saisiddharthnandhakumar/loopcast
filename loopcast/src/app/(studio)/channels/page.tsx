@@ -220,7 +220,7 @@ async function Loaded() {
             Start a brief
           </Link>
         </div>
-        <p className="empty">The channel plan appears here once a brief has been read.</p>
+        <p className="empty">The channel plan appears here once a brief has been read. To see the whole loop first, use Load demo in the sidebar.</p>
       </>
     );
   return <Plan campaign={campaign} />;

@@ -314,3 +314,24 @@ textarea.input { height: auto; padding: 10px 12px; line-height: 22px; resize: ve
   .kpis { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
   .eng-form { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* ---------- demo controls (sidebar) ---------- */
+.demo-controls { display: grid; gap: 8px; margin: 16px 8px 0; padding-top: 12px; border-top: 1px solid var(--rule); }
+.demo-status { display: flex; gap: 8px; align-items: flex-start; color: var(--muted); font-size: var(--fs-small); line-height: 18px; }
+.demo-controls .error-box { font-size: var(--fs-small); line-height: 18px; }
+.btn.danger { background: var(--negative); border-color: var(--negative); color: #fff; }
+.btn.danger:hover { filter: brightness(0.92); }
+.spinner { flex: none; width: 14px; height: 14px; margin-top: 2px; border-radius: 999px; border: 2px solid var(--border); border-top-color: var(--text); animation: lc-spin 0.8s linear infinite; }
+@keyframes lc-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 2.4s; } }
+.sidebar .demo-controls { margin-top: auto; }
+.sidebar .demo-controls + .bottom { margin-top: 0; }
+
+/* ---------- standalone pages (404, public error) ---------- */
+.standalone { min-height: 100svh; display: grid; place-items: center; padding: 24px; background: var(--ground); }
+.standalone-card { display: grid; gap: 12px; width: min(100%, 440px); padding: 28px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sheet); }
+.standalone-card h1 { font-size: var(--fs-title, 22px); font-weight: 600; margin-top: 8px; }
+.standalone-card .sub { color: var(--muted); }
+.public-jump { margin-left: auto; }
+@media (min-width: 861px) { .public-jump { display: none; } }
+#pilot { scroll-margin-top: 16px; }

@@ -10,6 +10,8 @@ import { IST } from "@/lib/engine/scheduler";
 import { CHANNEL_NAME } from "@/lib/hdyhau";
 import { loadCounts, loadResults, type Results, type View } from "@/lib/results";
 
+const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+
 const name = (c: string) => CHANNEL_NAME[c] ?? c;
 const pct = (a: number, b: number) => (b ? `${((a / b) * 100).toFixed(a / b < 0.1 && a > 0 ? 1 : 0)}%` : "–");
 const when = (d: Date) =>
@@ -47,7 +49,7 @@ function ChannelBars({ r }: { r: Results }) {
   return (
     <div className="bars" role="list" aria-label="Clicks by channel">
       {rows.map((c) => (
-        <div key={c.channel} className="bar-row" role="listitem" tabIndex={0} aria-label={`${name(c.channel)}: ${c.clicks} clicks, ${c.leads} leads`}>
+        <div key={c.channel} className="bar-row" role="listitem" tabIndex={0} aria-label={`${name(c.channel)}: ${plural(c.clicks, "click")}, ${plural(c.leads, "lead")}`}>
           <span className="bar-label">{name(c.channel)}</span>
           <span className="bar-track">
             <span className="bar" style={{ width: `${(c.clicks / max) * 100}%` }} />
@@ -56,7 +58,7 @@ function ChannelBars({ r }: { r: Results }) {
           <span className="bar-tip" role="tooltip">
             <strong>{name(c.channel)}</strong>
             <span className="num">
-              {c.clicks} clicks · {c.leads} leads · {pct(c.leads, c.clicks)} click → lead
+              {plural(c.clicks, "click")} · {plural(c.leads, "lead")} · {pct(c.leads, c.clicks)} click → lead
             </span>
           </span>
         </div>
@@ -146,7 +148,7 @@ async function Loaded({ searchParams }: { searchParams: Promise<{ view?: string 
     return (
       <>
         <Header sub="No campaign yet." action={<Link href="/brief" className="btn primary">Start a brief</Link>} />
-        <p className="empty">Results appear once posts are approved, given tracked links and scheduled.</p>
+        <p className="empty">Results appear once posts are approved, given tracked links and scheduled. To see the whole loop first, use Load demo in the sidebar.</p>
       </>
     );
 
@@ -169,10 +171,10 @@ async function Loaded({ searchParams }: { searchParams: Promise<{ view?: string 
 
       <nav className="segmented view-switch" aria-label="Data shown">
         <Link href="/results?view=real" aria-current={view === "real" ? "page" : undefined} scroll={false}>
-          Real data <span className="num">· {a.realClicks} clicks, {a.realLeads} leads</span>
+          Real data <span className="num">· {plural(a.realClicks, "click")}, {plural(a.realLeads, "lead")}</span>
         </Link>
         <Link href="/results?view=sample" aria-current={view === "sample" ? "page" : undefined} scroll={false}>
-          Sample data <span className="num">· {a.sampleClicks} clicks, {a.sampleLeads} leads</span>
+          Sample data <span className="num">· {plural(a.sampleClicks, "click")}, {plural(a.sampleLeads, "lead")}</span>
         </Link>
       </nav>
       <p className="sub-line" style={{ margin: "8px 0 var(--gap)" }}>

@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { DemoControls } from "./demo-controls";
 
 const icon = (d: string) => (
   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -32,6 +33,12 @@ export function Mark() {
 export function Shell({ children, scope, counts }: { children: ReactNode; scope: ReactNode; counts?: ReactNode }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    addEventListener("keydown", onKey);
+    return () => removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
     <div className="frame">
@@ -58,6 +65,7 @@ export function Shell({ children, scope, counts }: { children: ReactNode; scope:
             </Link>
           ))}
         </nav>
+        <DemoControls onDone={() => setOpen(false)} />
         <div className="bottom">
           Brand and audiences come from company.md and icp.md. Publishing is simulated in the pilot.
         </div>

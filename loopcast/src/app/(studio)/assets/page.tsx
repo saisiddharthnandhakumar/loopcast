@@ -79,7 +79,7 @@ async function Loaded({ searchParams }: { searchParams: Promise<{ post?: string 
     return (
       <>
         <Header sub="No source asset yet, so there is nothing to adapt." action={<Link href="/brief" className="btn primary">Start a brief</Link>} />
-        <p className="empty">Posts appear here once a brief has been read and its channels planned.</p>
+        <p className="empty">Posts appear here once a brief has been read and its channels planned. To see the whole loop first, use Load demo in the sidebar.</p>
       </>
     );
 
