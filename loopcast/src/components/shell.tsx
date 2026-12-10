@@ -67,7 +67,7 @@ export function Shell({ children, scope, counts }: { children: ReactNode; scope:
         </nav>
         <DemoControls onDone={() => setOpen(false)} />
         <div className="bottom">
-          Brand and audiences come from company.md and icp.md. Publishing is simulated in the pilot.
+          Brand and audiences come from company.md and icp.md. Publishing is simulated in the pilot. <Link href="/how-it-works" className="card-link">How it works</Link>
         </div>
       </aside>
       <div className="frame-main">
